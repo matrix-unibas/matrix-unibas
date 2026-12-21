@@ -24,9 +24,9 @@ Run the setup script to generate keys, render templates, and start the container
 This will:
 1. Verify required environment variables
 2. Bootstrap the Synapse signing key (on first run)
-3. Render `data/homeserver.yaml`, `admin/config.json`, `coturn/turnserver.conf`, `maubot/config.yaml` and `userbots/config.yaml` from templates
-4. Generate self-signed certificates for the internal admin nginx
-5. Start Postgres, Synapse, Element Web, Admin Nginx, Maubot, Userbots (second maubot for professor bots, internal only) and Coturn
+3. Render `data/homeserver.yaml`, `coturn/turnserver.conf`, `livekit/livekit.yaml`, `maubot/config.yaml` and `userbots/config.yaml` from templates
+4. Generate a self-signed certificate for the internal admin nginx (maubot UI)
+5. Start Postgres, Synapse, Element Web, Admin Nginx, Maubot, Userbots (second maubot for professor bots, internal only), Coturn, LiveKit and lk-jwt-service
 
 Element Web is served at `https://matrix.dmi.unibas.ch/` by the host nginx. Its config is the static `element/config.json`.
 

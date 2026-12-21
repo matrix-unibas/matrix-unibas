@@ -413,7 +413,6 @@ These came up in the plan review, but aren't needed and would touch more of the 
 |---|---|
 | Random `crypto_db_pickle_key` in the **main** maubot (still `mau.crypto`) | Changing it breaks the crypto sessions of every existing maubot client, so they'd need re-creating and re-verifying. The key sits next to the database on the same host, so it adds little protection. Do it on the next fresh install. (`userbots` has its own random key.) |
 | Remove `registration_secrets` from the main maubot config | The bot doesn't use it, and anyone who can use it already has maubot admin. (`userbots` has none.) |
-| `MAUBOT_ADMIN_PASS` duplicate in `.env.example` / `create_env.sh` | Harmless leftover. |
 
 ## Rollback
 

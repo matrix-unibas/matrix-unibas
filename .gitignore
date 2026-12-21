@@ -25,7 +25,6 @@ homeserver.yaml
 *.pid
 
 # --- Rendered configs (rendered from *.template, contain secrets) ------------
-**/admin/config.json
 **/maubot/config.yaml
 **/coturn/turnserver.conf
 !*.template

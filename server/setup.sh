@@ -6,8 +6,6 @@ cd "$(dirname "$0")"
 ENV_FILE=".env"
 DATA_DIR="./data"
 TEMPLATE="./homeserver.yaml.template"
-ADMIN_CONFIG_TEMPLATE="./admin/config.json.template"
-ADMIN_CONFIG_OUT="./admin/config.json"
 COTURN_CONFIG_TEMPLATE="./coturn/turnserver.conf.template"
 COTURN_CONFIG_OUT="./coturn/turnserver.conf"
 LIVEKIT_CONFIG_TEMPLATE="./livekit/livekit.yaml.template"
@@ -75,9 +73,6 @@ fi
 echo "Rendering homeserver.yaml from template"
 envsubst < "$TEMPLATE" > "$DATA_DIR/homeserver.yaml"
 
-echo "Rendering admin UI config.json from template"
-envsubst < "$ADMIN_CONFIG_TEMPLATE" > "$ADMIN_CONFIG_OUT"
-
 echo "Rendering Coturn turnserver.conf from template"
 mkdir -p ./coturn
 envsubst < "$COTURN_CONFIG_TEMPLATE" > "$COTURN_CONFIG_OUT"
@@ -87,12 +82,12 @@ mkdir -p ./livekit
 envsubst < "$LIVEKIT_CONFIG_TEMPLATE" > "$LIVEKIT_CONFIG_OUT"
 
 if [ ! -f "$CERT_FILE" ] || [ ! -f "$KEY_FILE" ]; then
-  echo "No admin UI TLS cert found, generating a self-signed one"
+  echo "No admin nginx TLS cert found, generating a self-signed one"
   openssl req -x509 -newkey rsa:4096 -nodes \
     -keyout "$KEY_FILE" -out "$CERT_FILE" \
     -days 3650 -subj "/CN=admin.local"
 else
-  echo "Admin UI TLS cert already present, skipping generation."
+  echo "Admin nginx TLS cert already present, skipping generation."
 fi
 
 echo "Rendering Maubot configs"
@@ -125,7 +120,7 @@ done
 echo "Synapse is up: http://localhost:${SYNAPSE_HTTP_PORT}"
 echo "Element is up: https://${SERVER_NAME}/ (container on localhost:${ELEMENT_HTTP_PORT})"
 echo "LiveKit is up: https://${LIVEKIT_SUBDOMAIN} (container on localhost:7880)"
-echo "Admin UI is up: https://localhost:${ADMIN_UI_PORT} (reach it via: ssh -L ${ADMIN_UI_PORT}:localhost:${ADMIN_UI_PORT} <vm-host>)"
+echo "Maubot UI is up: https://localhost:${ADMIN_UI_PORT}/_matrix/maubot/ (reach it via: ssh -L ${ADMIN_UI_PORT}:localhost:${ADMIN_UI_PORT} <vm-host>)"
 echo "Create an admin user with:"
 echo "docker compose exec synapse register_new_matrix_user -c /data/homeserver.yaml -a http://localhost:8008"
 
