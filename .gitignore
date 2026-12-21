@@ -27,12 +27,14 @@ homeserver.yaml
 # --- Rendered configs (rendered from *.template, contain secrets) ------------
 **/maubot/config.yaml
 **/coturn/turnserver.conf
+**/livekit/livekit.yaml
 !*.template
 
 # --- Maubot runtime state ----------------------------------------------------
 **/maubot/plugins/
 **/maubot/trash/
 **/maubot/logs/
+**/maubot/maubot-cli.json
 **/userbots/config.yaml
 **/userbots/plugins/
 **/userbots/trash/
