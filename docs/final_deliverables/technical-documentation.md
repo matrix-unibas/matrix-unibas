@@ -30,6 +30,7 @@ Public routes (host nginx, `server/nginx/matrix.conf`):
 | `/_matrix`, `/_synapse/client`, `/.well-known/matrix` | Synapse | 50 MB upload limit; media paths get a sandbox CSP |
 | `/_synapse/admin` | Synapse | Only from `131.152.0.0/16` and `10.0.0.0/8` (uni/VPN), else 403 |
 | `/_matrix/maubot/plugin/adminbot/` | maubot | Admin bot signup/reset pages only, 10 req/min/IP. Maubot UI/API stay internal |
+| `/guide` | `server/www/guide.html` | User guide |
 | `/marvin.png` | `server/www/` | |
 | `livekit.matrix.dmi.unibas.ch` `/sfu/get`, `/healthz` → lk-jwt; `/` → LiveKit | | WebSocket |
 

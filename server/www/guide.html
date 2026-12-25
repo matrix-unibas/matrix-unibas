@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARVIN user guide</title>
+<meta name="description" content="How to create your account, log in and use MARVIN, the chat server of the DMI at the University of Basel.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="marvin.png">
+<!-- Self-contained on purpose: no external fonts, scripts or trackers. -->
+<style>
+:root{--bg:#fff;--ink:#17171a;--soft:#f3f3f4;--muted:#5b5b63;--line:#d9d9dd;--red:#c4001f;--on-red:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141416;--ink:#ececee;--soft:#202024;--muted:#a9a9b2;--line:#3a3a40;--red:#ff6177;--on-red:#17171a}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding-inline:20px}
+a{color:var(--red);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:12px}
+h3{font-size:1.2rem;margin-bottom:6px}
+p,ul,ol{margin:0 0 14px}
+p,li,dd{max-width:68ch}
+section{padding-block:56px}
+.soft{background:var(--soft)}
+.muted{color:var(--muted)}
+code{font:.9em/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--soft);padding:1px 5px;border-radius:4px}
+.soft code{background:var(--bg)}
+pre{margin:8px 0 14px;padding:12px 14px;overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+pre code{padding:0;background:none}
+.btn{display:inline-block;padding:11px 20px;border-radius:6px;background:var(--red);color:var(--on-red);font-weight:650;text-decoration:none}
+
+/* The hero stays black in both themes: marvin.png has a black background. */
+.hero{background:#000;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:24px;padding-block:28px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:16px}
+.hero p{font-size:1.15rem;color:#d6d6da}
+.hero img{width:100%;max-width:400px;height:auto;justify-self:center}
+.hero .btn{background:#e0102f;color:#fff;margin:8px 18px 8px 0}
+.hero a:not(.btn){color:#fff}
+
+nav{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:24px;overflow-x:auto}
+nav a{flex:none;padding:13px 0;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--red)}
+
+.steps{list-style:none;padding:0;margin:32px 0 0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 32px 60px;max-width:none}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-5px;width:38px;height:38px;border-radius:50%;background:var(--red);color:var(--on-red);font-weight:700;display:grid;place-items:center}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:18px;top:41px;bottom:13px;width:2px;background:var(--line)}
+.steps>li:last-child{padding-bottom:0}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;margin-top:24px}
+.sample{display:block;width:fit-content;max-width:100%;margin:4px 0 12px;padding:10px 14px;background:none;border:2px dashed var(--red);border-radius:6px;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:20px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:600;cursor:pointer}
+details p{padding-bottom:4px}
+footer{padding-block:28px;border-top:1px solid var(--line);font-size:.95rem}
+
+@media (max-width:700px){
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .hero img{max-width:230px;order:-1}
+  section{padding-block:42px}
+  .steps>li{padding-left:52px}
+  thead{position:absolute;clip-path:inset(50%)}
+  tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}
+  th,td{display:block;border:0;padding:2px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.btn{display:none}.hero,.hero p{background:none;color:#000}.hero img{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Get started with MARVIN</h1>
+      <p>MARVIN is the chat server of the Department of Mathematics and Computer Science. Your courses, exercise groups and direct messages are in one place, hosted at the University of Basel.</p>
+      <a class="btn" href="https://matrix.dmi.unibas.ch/">Open MARVIN</a>
+      <a href="#start">First time here?</a>
+    </div>
+    <img src="marvin.png" width="700" height="700" alt="Marvin, the red grinning mascot">
+  </div>
+</header>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#start">Set up</a>
+    <a href="#phone">Phone and desktop</a>
+    <a href="#use">Using MARVIN</a>
+    <a href="#password">Password and keys</a>
+    <a href="#staff">For teaching staff</a>
+    <a href="#problems">Problems</a>
+  </div>
+</nav>
+
+<main>
+<section id="start">
+  <div class="wrap">
+    <h2>Set up your account</h2>
+    <p>You need your personal signup link and a password manager (or pen and paper). You can't register on the login page: accounts are only created through signup links, which you get from your course staff.</p>
+
+    <ol class="steps">
+      <li>
+        <h3>Open your signup link</h3>
+        <p>The link works once and expires after 14 days. It creates the account in your name, so don't forward it.</p>
+        <p>Your username is already set. It is the part of your university email address before the @: <code>anna.example@stud.unibas.ch</code> becomes <code>anna.example</code>.</p>
+      </li>
+      <li>
+        <h3>Choose a password</h3>
+        <p>Use at least 12 characters, and not your university password. The display name is optional; it is what others see next to your messages. Then select <strong>Create account</strong>.</p>
+      </li>
+      <li>
+        <h3>Save your reset code</h3>
+        <p>The page shows a code like this one, once:</p>
+        <code class="sample">7KQ2-M9XD-4RTB-W8HN-C3VF</code>
+        <p>Save it outside MARVIN. The next page asks you to type it in to check that you have it.</p>
+      </li>
+      <li>
+        <h3>Log in</h3>
+        <p>Go to <a href="https://matrix.dmi.unibas.ch/">matrix.dmi.unibas.ch</a> and sign in with your username and password. The app you see is called Element.</p>
+      </li>
+      <li>
+        <h3>Save your recovery key</h3>
+        <p>Element asks you to set up <strong>recovery</strong> (some versions say <strong>secure backup</strong>). Do it right away and save the key next to your reset code. If Element doesn't ask, look in the settings under <strong>Encryption</strong>.</p>
+      </li>
+      <li>
+        <h3>Accept the terms</h3>
+        <p>You can't send messages until you have agreed to the Terms and Conditions. Element shows you the link.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="soft" id="keys">
+  <div class="wrap">
+    <h2>Keep both codes, they do different things</h2>
+    <div class="two">
+      <div>
+        <h3>Reset code</h3>
+        <p>Gets you back into your <strong>account</strong> when you forget your password. You get it from the signup page.</p>
+        <p>Lost it? Send <code>!password code</code> to <code>@adminbot</code> for a new one.</p>
+      </div>
+      <div>
+        <h3>Recovery key</h3>
+        <p>Lets you read your <strong>encrypted messages</strong> on a new device. You get it from Element after your first login.</p>
+        <p>Lost it, and logged out everywhere? Then your old messages stay unreadable. Nobody can restore them, not even the admins.</p>
+      </div>
+    </div>
+    <p>Don't store them only in a MARVIN chat: when you need them, you can't open it.</p>
+  </div>
+</section>
+
+<section id="phone">
+  <div class="wrap">
+    <h2>Phone and desktop apps</h2>
+    <p>The browser is enough, but an app is better for notifications. Create your account first, then add the app.</p>
+    <div class="two">
+      <div>
+        <h3>Phone: Element X</h3>
+        <p>Install it for <a href="https://apps.apple.com/app/id1631335820">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=io.element.android.x">Android</a>.</p>
+      </div>
+      <div>
+        <h3>Computer: Element Desktop</h3>
+        <p>Download it for Windows, macOS or Linux from <a href="https://element.io/download">element.io</a>.</p>
+      </div>
+    </div>
+    <ol>
+      <li>Before you sign in, change the server (also called <em>homeserver</em> or <em>account provider</em>) from <code>matrix.org</code> to <code>matrix.dmi.unibas.ch</code>.</li>
+      <li>Sign in with your username and password.</li>
+      <li>Confirm the new device: enter your recovery key, or approve it on a device where you're already logged in.</li>
+    </ol>
+    <p class="muted">Other Matrix apps work too, with the same server address.</p>
+  </div>
+</section>
+
+<section class="soft" id="use">
+  <div class="wrap">
+    <h2>Using MARVIN</h2>
+    <div class="two">
+      <div>
+        <h3>Find your course</h3>
+        <p>Each course is a <strong>space</strong>, a folder of rooms in the bar on the left. If your signup link was for a course, you're already in it. If you had an account before, accept the invitation first.</p>
+      </div>
+      <div>
+        <h3>Use the right room</h3>
+        <p>Most courses start with <strong>Announcements</strong> (only staff can write), <strong>General</strong> and <strong>Questions</strong>. Your exercise group may have its own private room.</p>
+      </div>
+      <div>
+        <h3>Write to someone</h3>
+        <p>Start a new chat and enter the person's username, for example <code>@anna.example:matrix.dmi.unibas.ch</code>. You can only reach people who have an account on MARVIN.</p>
+      </div>
+      <div>
+        <h3>Share files</h3>
+        <p>Files can be up to 50 MB. <strong>They are deleted after 30 days</strong>, so download what you want to keep.</p>
+      </div>
+      <div>
+        <h3>Call someone</h3>
+        <p>Calls are experimental.</p>
+      </div>
+      <div>
+        <h3>Know who can read along</h3>
+        <p>Course rooms are end-to-end encrypted: only members can read them, including any bots in the room. People who join later can read earlier messages.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="password">
+  <div class="wrap">
+    <h2>Forgot your password?</h2>
+    <p>MARVIN doesn't send emails, so there is no reset email. What to do depends on what you still have.</p>
+    <table>
+      <thead><tr><th scope="col">Your situation</th><th scope="col">What to do</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row">Still logged in somewhere</th>
+          <td>Send <code>!password</code> to <code>@adminbot</code> in a direct chat. You get a link that is valid for one hour. Your devices stay logged in.</td>
+        </tr>
+        <tr>
+          <th scope="row">Logged out, but you have your reset code</th>
+          <td>Use the <a href="https://matrix.dmi.unibas.ch/_matrix/maubot/plugin/adminbot/recover">reset page</a>. This logs you out everywhere and gives you a new reset code: save it.</td>
+        </tr>
+        <tr>
+          <th scope="row">Neither</th>
+          <td>Write to the MARVIN admins at [ITS / MARVIN contact address]. They can create a reset link for you.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="soft" id="staff">
+  <div class="wrap">
+    <h2>For professors and TAs</h2>
+    <p>You manage courses by sending commands to <code>@adminbot</code> in a direct chat. To create courses you need the professor role, which a MARVIN admin gives you. TAs are appointed by the course owner.</p>
+    <ol class="steps">
+      <li>
+        <h3>Check your role</h3>
+        <pre><code>!whoami</code></pre>
+      </li>
+      <li>
+        <h3>Create the course</h3>
+        <pre><code>!course create CS101 "Introduction to Computer Science" --semester HS26</code></pre>
+        <p>This creates the space with the rooms Announcements, General, Questions and Staff.</p>
+      </li>
+      <li>
+        <h3>Add your TAs</h3>
+        <pre><code>!course ta add CS101 @ta.one:matrix.dmi.unibas.ch</code></pre>
+        <p>They need an account first.</p>
+      </li>
+      <li>
+        <h3>Invite the students</h3>
+        <pre><code>!invite CS101
+anna.example@stud.unibas.ch
+max.muster@stud.unibas.ch</code></pre>
+        <p>The bot shows a plan; run it with <code>!confirm</code> and the code it gives you. Existing users get an invitation. For everyone else you receive <code>signup-links.csv</code> with one personal link each, which <strong>you send by email</strong>, for example by mail merge.</p>
+      </li>
+      <li>
+        <h3>Create exercise groups</h3>
+        <pre><code>!groups create CS101 8
+!groups assign CS101 --auto</code></pre>
+        <p>Send these one at a time and confirm each. <code>--auto</code> only includes students who have already joined.</p>
+      </li>
+    </ol>
+    <p style="margin-top:28px"><code>!help</code> lists all your commands, and <code>!help course create</code> explains a single one. The <a href="https://github.com/matrix-unibas/adminBot/releases/latest/download/handbook-professors.pdf">handbook (PDF)</a> covers everything else: mail merge, posting points, templates, the end of the semester and your own bots.</p>
+  </div>
+</section>
+
+<section id="problems">
+  <div class="wrap">
+    <h2>Common problems</h2>
+    <details><summary>My signup link is invalid or expired</summary><p>If you have used it already, your account exists: just log in. Otherwise ask the person who sent it for a new one.</p></details>
+    <details><summary>I can't send messages</summary><p>You probably haven't agreed to the Terms and Conditions yet, or they have changed. Open the link in the error message. In Announcements, only staff can write.</p></details>
+    <details><summary>I don't see my course</summary><p>Look for an open invitation in Element and accept it. If there is none, ask your course staff to invite you.</p></details>
+    <details><summary>Element asks me to confirm my login</summary><p>Enter your recovery key or approve the login on another device. If you have neither, choose <strong>Can't confirm?</strong> and then <strong>Reset identity</strong>. You can chat again afterwards, but older encrypted messages stay unreadable. Save the new recovery key.</p></details>
+    <details><summary>The reset page doesn't accept my code</summary><p>Check your username and the code; dashes and lower case don't matter. After five wrong tries your account is blocked on that page for a day.</p></details>
+    <details><summary>MARVIN doesn't load</summary><p>MARVIN works from any network, without a VPN. Check your internet connection and try again later. If it stays down, tell the MARVIN admins.</p></details>
+    <details><summary>The bot doesn't answer</summary><p>Write to it in a direct chat, not in a course room, and start the message with <code>!</code>. Students can only use <code>!help</code> and <code>!password</code>.</p></details>
+    <p style="margin-top:24px">Something else? Ask your course staff, or write to the MARVIN admins at [ITS / MARVIN contact address].</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="https://matrix.dmi.unibas.ch/_matrix/consent">Terms and privacy</a> · <a href="https://github.com/matrix-unibas/matrix-unibas">Source code</a>
+    <br><span class="muted">MARVIN: Matrix Academic Real-time, Versatile Instant-messaging Network</span>
+  </div>
+</footer>
+</body>
+</html>
