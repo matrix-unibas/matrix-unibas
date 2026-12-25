@@ -335,3 +335,9 @@ Only plugins you trust: maubot plugins aren't sandboxed, so any plugin in the ma
 | Admin bot: "points at THIS maubot – refusing" | `user_bots.maubot_url` must be `http://userbots:29316` |
 | `backup.sh` fails on `userbots` | `userbots` database missing → §6.5 |
 
+## 9. Known issues
+
+- **Calls** are experimental: 1:1 calls are unreliable (the uni firewall filters STUN by content), group calls are disabled.
+- **No OIDC login** for now, only local accounts (§7).
+- **Backups** are not scheduled and stay on the VM (§6.3).
+- **No monitoring** of our own for now; the VM monitoring via ALIS was sufficient so far.
